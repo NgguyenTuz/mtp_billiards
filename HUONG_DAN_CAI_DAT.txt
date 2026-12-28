@@ -1,0 +1,40 @@
+========================================================================
+HƯỚNG DẪN CÀI ĐẶT & CHẠY ĐỒ ÁN QUẢN LÝ QUÁN BIDA - MTP BILLIARDS
+========================================================================
+
+BƯỚC 1: Giải nén
+- Copy toàn bộ thư mục `mtp_billiards` vào thư mục `htdocs` của XAMPP.
+  (Đường dẫn chuẩn: C:\xampp\htdocs\mtp_billiards)
+
+BƯỚC 2: Khởi động XAMPP
+- Mở XAMPP Control Panel, nhấn Start cho cả 2 dịch vụ: Apache và MySQL.
+
+BƯỚC 3: Tạo Cơ sở dữ liệu trong phpMyAdmin
+- Mở trình duyệt, truy cập: http://localhost/phpmyadmin
+- Chọn tab "Import" (Nhập) ở thanh menu trên cùng.
+- Chọn file: C:\xampp\htdocs\mtp_billiards\database\mtp_billiards.sql
+- Kéo xuống dưới và nhấn nút "Import" (Thực hiện).
+  (Hệ thống sẽ tự động tạo database `mtp_billiards` cùng 8 bảng tiếng Việt và dữ liệu mẫu).
+
+BƯỚC 4: Chạy trang web
+- Truy cập trình duyệt tại địa chỉ: http://localhost/mtp_billiards/login.php
+
+BƯỚC 5: Đặt mật khẩu cho tài khoản Quản lý
+- Mở Command Prompt và chạy lệnh sau, thay YOUR_STRONG_PASSWORD bằng mật khẩu riêng:
+  C:\xampp\php\php.exe -r "echo password_hash('YOUR_STRONG_PASSWORD', PASSWORD_DEFAULT), PHP_EOL;"
+- Sao chép chuỗi hash được in ra. Trong phpMyAdmin, mở tab SQL và chạy câu lệnh sau,
+  thay HASH_FROM_COMMAND bằng chuỗi hash vừa sao chép:
+  UPDATE nguoi_dung SET mat_khau = 'HASH_FROM_COMMAND' WHERE ten_dang_nhap = 'admin';
+- Đăng nhập bằng tên người dùng admin và mật khẩu riêng đã chọn.
+- Tài khoản thu ngân mẫu cũng bị vô hiệu hóa. Tạo nhân viên/thu ngân mới sau khi đăng nhập
+  với tài khoản Quản lý; không dùng lại các mật khẩu mặc định cũ.
+
+DANH SÁCH 8 BẢNG CSDL TIẾNG VIỆT:
+1. nguoi_dung       : Tài khoản Quản lý & Thu ngân
+2. ban_bida         : 25 bàn chia 3 khu A (6 bàn), B (10 bàn), C (5 líp + 4 3 băng)
+3. goi_combo        : Các gói Combo giờ chơi & số nước tặng theo khu
+4. san_pham         : Thực đơn đồ ăn, nước uống & tồn kho
+5. hoa_don          : Phiên chơi bàn & hóa đơn thanh toán
+6. chi_tiet_hoa_don : Đồ ăn, nước uống (và nước tặng combo) gọi theo từng bàn
+7. lich_su_kho      : Lịch sử nhập kho, xuất bán, xuất hủy, hoàn kho
+8. phieu_thu_chi    : Sổ quỹ Thu - Chi để tính Lời Lãi
